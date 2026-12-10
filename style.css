@@ -1,0 +1,142 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Three gray columns separated by thin white lines */
+main {
+  display: grid;
+  grid-template-columns: 3fr 4fr 3fr;
+  gap: 2px;
+  min-height: 100vh;
+  background: #fff;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  background: #dcdcdc;
+}
+
+section h2 {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0.05em 0;
+  background: #686868;
+  color: #fff;
+  text-align: center;
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  padding: 1.4rem 1.25rem 2rem;
+}
+
+.prompt { margin: 0 0 0.7rem 0.4rem; font-size: 1.1rem; }
+.prompt.gap { margin-top: 3rem; }
+
+/* Rows of controls */
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.row.end { justify-content: flex-end; }
+.row.between { justify-content: space-between; }
+.center { display: flex; justify-content: center; margin-top: 1.4rem; }
+
+input, select, button {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  height: 2.3rem;
+}
+
+input[type="text"], input[type="number"], select {
+  padding: 0 0.4rem;
+  border: 1px solid #999;
+  background: #fff;
+  color: #000;
+}
+.row input { width: 9.5rem; }
+select { width: 9.5rem; }
+select.narrow { width: 6.9rem; }
+
+button {
+  padding: 0 1rem;
+  background: #a6a6a6;
+  color: #000;
+  border: 2px solid #333;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #8f8f8f; }
+button:disabled { color: #555; background: #bdbdbd; border-color: #777; cursor: not-allowed; }
+button.wide { width: 9.4rem; }
+.center button.wide { width: 12.5rem; }
+
+/* "Unit:" label + small input */
+.unit-group { display: flex; align-items: center; gap: 0.6rem; font-size: 1.05rem; }
+.unit-group label { font-family: Arial, Helvetica, sans-serif; font-size: 0.95rem; }
+.unit-group input { width: 3.2rem; }
+
+/* Number pad */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 3.3rem);
+  gap: 0.55rem 0.75rem;
+  justify-content: center;
+  margin-top: 2.6rem;
+}
+.keypad button { padding: 0; width: 3.3rem; }
+.keypad button.selected { background: #555; color: #fff; }
+
+#cartList {
+  margin: 1.5rem 0 0;
+  padding: 0 0 0 1.2rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+}
+
+.message {
+  margin: 0.8rem 0 0;
+  min-height: 1.2em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+}
+.message.error { color: #a40000; }
+.message.success { color: #0a5c1f; }
+
+.pay-row { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 1.5rem; }
+
+/* Receipt table */
+#receipt .content { padding-top: 2.9rem; }
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.05rem;
+}
+.receipt-table th, .receipt-table td {
+  border: 1px solid #000;
+  padding: 0 0.3rem;
+  text-align: center;
+}
+.receipt-table td.receipt-date, .receipt-table td.receipt-total { text-align: left; }
+.receipt-table td.receipt-date { font-weight: bold; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; min-height: 0; }
+  .pay-row { margin-top: 1.5rem; }
+}

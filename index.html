@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cashier Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="visually-hidden">Cashier Calculator</h1>
+
+  <main>
+    <section id="admin">
+      <h2>Admin</h2>
+
+      <div class="content">
+        <p class="prompt">Add a new product</p>
+        <div class="row end">
+          <input type="text" id="newProductName" placeholder="product name" aria-label="New product name">
+          <button type="button" id="addProductBtn">Add Product</button>
+        </div>
+
+        <p class="prompt gap">Select a product then add the price per unit</p>
+        <div class="row end">
+          <select id="adminProductSelect" class="narrow" aria-label="Product to price">
+            <option value=""></option>
+          </select>
+          <input type="number" id="productPrice" min="0" step="0.01" placeholder="price" aria-label="Price per unit">
+          <button type="button" id="setPriceBtn">Add Price</button>
+        </div>
+
+        <p id="adminMessage" class="message" role="status"></p>
+      </div>
+    </section>
