@@ -32,3 +32,82 @@
         <p id="adminMessage" class="message" role="status"></p>
       </div>
     </section>
+<section id="checkout">
+
+<h2>Checkout</h2>
+
+  
+
+<div class="content">
+
+<div class="center">
+
+<button type="button" id="newTransactionBtn" class="wide">New Transaction</button>
+
+</div>
+
+  
+
+<p class="prompt gap">Select a product then type the number of units</p>
+
+<div class="row between">
+
+<select id="checkoutProductSelect" disabled aria-label="Product">
+
+<option value=""></option>
+
+</select>
+
+<span class="unit-group">
+
+<label for="unitInput">Unit:</label>
+
+<input type="text" id="unitInput" readonly>
+
+</span>
+
+<button type="button" id="addToCartBtn" class="wide" disabled>Add to Cart</button>
+
+</div>
+
+  
+
+<div class="keypad" id="keypad">
+
+<button type="button" class="unit-btn" data-units="1" disabled>1</button>
+
+<button type="button" class="unit-btn" data-units="2" disabled>2</button>
+
+<button type="button" class="unit-btn" data-units="3" disabled>3</button>
+
+<button type="button" class="unit-btn" data-units="4" disabled>4</button>
+
+<button type="button" class="unit-btn" data-units="5" disabled>5</button>
+
+<button type="button" class="unit-btn" data-units="6" disabled>6</button>
+
+<button type="button" class="unit-btn" data-units="7" disabled>7</button>
+
+<button type="button" class="unit-btn" data-units="8" disabled>8</button>
+
+<button type="button" class="unit-btn" data-units="9" disabled>9</button>
+
+</div>
+
+  
+
+<ul id="cartList" aria-label="Cart"></ul>
+
+<p id="checkoutMessage" class="message" role="status">Click "New Transaction" to begin.</p>
+
+  
+
+<div class="pay-row">
+
+<button type="button" id="payBtn" class="wide" disabled>Pay</button>
+
+</div>
+
+</div>
+
+</section>
