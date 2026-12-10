@@ -1,11 +1,7 @@
 "use strict";
 
-// ---------- Data (kept in memory using a JS array) ----------
-// Each product looks like: { name: "Apple", price: 1.25 }
-// The price is null until the admin sets one.
 const products = [];
 
-// ---------- Element references (shared) ----------
 const adminSelect = document.getElementById("adminProductSelect");
 const checkoutSelect = document.getElementById("checkoutProductSelect");
 
@@ -14,7 +10,6 @@ function formatMoney(amount) {
   return "$" + amount.toFixed(2);
 }
 
-// 4 -> "4", 1.25 -> "1.25" (used in the checkout drop-down)
 function formatPrice(amount) {
   return Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
 }
@@ -24,7 +19,6 @@ function showMessage(element, text, type) {
   element.className = "message " + type;
 }
 
-// Rebuilds both drop-down menus from the products array
 function renderProductLists() {
   const previousAdmin = adminSelect.value;
   const previousCheckout = checkoutSelect.value;
@@ -59,7 +53,6 @@ function renderProductLists() {
 
 renderProductLists();
 
-// ---------- Admin: add a new product ----------
 const newProductInput = document.getElementById("newProductName");
 const addProductBtn = document.getElementById("addProductBtn");
 const adminMessage = document.getElementById("adminMessage");
